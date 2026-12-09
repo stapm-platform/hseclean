@@ -150,11 +150,24 @@ read_2024 <- function(
     #cat("DEBUG: No variables found to rename\n")
   }
   
+  ### EQ-5D
+  
   data.table::setnames(data,
                        c("mobil24", "selfca24", "usuala24", "pain24", "anxiet24",
                          "mobil24g3", "selfca24g3", "usuala24g3", "pain24g3", "anxiet24g3"),
                        c("mobility_5l", "selfcare_5l", "usualact_5l", "pain_5l", "anxiety_5l",
                          "mobility", "selfcare", "usualact", "pain", "anxiety") )
+  
+  ### Health conditions
+  
+  data.table::setnames(data,
+                       c("complst1", "complst2", "complst3", "complst4", "complst5",
+                         "complst6", "complst7", "complst8", "complst9", "complst10",
+                         "complst11", "complst12", "complst13", "complst14", "complst15"),
+                       c("compm1", "compm2", "compm3", "compm4", "compm5",
+                         "compm6", "compm7", "compm8", "compm9", "compm10",
+                         "compm11", "compm12", "compm13", "compm14", "compm15") )
+  
 
   data[, psu := paste0("2024_", psu)]
   data[, cluster := paste0("2024_", cluster)]
