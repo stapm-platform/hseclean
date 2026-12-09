@@ -61,6 +61,16 @@ clean_health_and_bio <- function(
 
   country <- unique(data[ , country][1])
   year <- unique(data[ , year][1])
+  
+  ################################################################
+  # 
+  
+  if("ill12m" %in% colnames(data)){
+    
+  data[ill12m == 2, illness12mth := "no"]
+  data[ill12m == 1, illness12mth := "yes"]
+    
+  }
 
   ################################################################
   # Presence / absence of certain categories of health condition
@@ -107,8 +117,8 @@ clean_health_and_bio <- function(
     data[compm8 == 0, hse_respir := "no_respir"]
     data[compm8 == 1, hse_respir := "respir"]
 
-    data[compm9 == 0, hse_disgest := "no_disgest"]
-    data[compm9 == 1, hse_disgest := "disgest"]
+    data[compm9 == 0, hse_disgest := "no_digest"]
+    data[compm9 == 1, hse_disgest := "digest"]
 
     data[compm10 == 0, hse_urinary := "no_urinary"]
     data[compm10 == 1, hse_urinary := "urinary"]
