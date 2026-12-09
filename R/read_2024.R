@@ -46,7 +46,7 @@ read_2024 <- function(
     smk_vars <- colnames(data[, c(971:1185, 1609, 1627)]) # updated for 2022
     
     # health variables do not appear to be present in the 2022 survey
-    # health_vars <- paste0("complst", 1:15)
+    health_vars <- c(paste0("complst", 1:15), "ill12m")
     eq5d_vars <- Hmisc::Cs(Mobil24, SelfCa24, UsualA24, Pain24, Anxiet24,
                            Mobil24g3, SelfCa24g3, UsualA24g3, Pain24g3, Anxiet24g3)
 
@@ -70,7 +70,7 @@ read_2024 <- function(
       htval, wtval
     )
 
-    names <- c(other_vars, alc_vars, smk_vars, eq5d_vars)
+    names <- c(other_vars, alc_vars, smk_vars, health_vars, eq5d_vars)
 
     names <- tolower(names)
 
