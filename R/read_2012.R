@@ -90,7 +90,7 @@ read_2012 <- function(
       
       marstatc, # marital status inc cohabitees
       
-      landlord, gor1, smkdad, smkmum,
+      landlord, gor1, 
       
       # how much they weigh
       htval, wtval)
