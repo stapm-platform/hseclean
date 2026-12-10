@@ -44,7 +44,7 @@ read_2022 <- function(
     smk_vars <- colnames(data[, c(124, 696:893, 1279:1312, 1543:1568, 1723:1731, 1838, 1839, 1844, 1868, 1869)]) # updated for 2022
 
     # health variables do not appear to be present in the 2022 survey
-    # health_vars <- paste0("complst", 1:15)
+    health_vars <- c(paste0("complst", 1:15), "ill12m")
 
     other_vars <- Hmisc::Cs(
       qrtint, # addnum,
@@ -66,7 +66,7 @@ read_2022 <- function(
       htval, wtval
     )
 
-    names <- c(other_vars, alc_vars, smk_vars)
+    names <- c(other_vars, alc_vars, smk_vars, health_vars)
 
     names <- tolower(names)
 
@@ -144,6 +144,16 @@ read_2022 <- function(
   } else {
     #cat("DEBUG: No variables found to rename\n")
   }
+  
+  ### Health condition vars
+  
+  data.table::setnames(data,
+                       c("complst1", "complst2", "complst3", "complst4", "complst5",
+                         "complst6", "complst7", "complst8", "complst9", "complst10",
+                         "complst11", "complst12", "complst13", "complst14", "complst15"),
+                       c("compm1", "compm2", "compm3", "compm4", "compm5",
+                         "compm6", "compm7", "compm8", "compm9", "compm10",
+                         "compm11", "compm12", "compm13", "compm14", "compm15") )
 
   data[, psu := paste0("2022_", psu)]
   data[, cluster := paste0("2022_", cluster)]

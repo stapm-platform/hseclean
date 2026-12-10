@@ -96,8 +96,8 @@ read_2015 <- function(
 
     alc_vars <- colnames(data[ , 1542:1708])
     smk_vars <- colnames(data[ , 1302:1540])
-    health_vars <- paste0("complst", 1:15)
-
+    health_vars <- c(paste0("complst", 1:15), "ill12m")
+    
     other_vars <- Hmisc::Cs(
       qrtint, addnum,
       psu, cluster_adults, wt_int, wt_sc, #wt_hhldch,

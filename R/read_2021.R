@@ -46,8 +46,8 @@ read_2021 <- function(
     smk_vars <- colnames(data[ , c(119, 124, 1158:1353)]) # needs review from here
 
     # health variables do not appear to be present in the 2019 survey
-    #health_vars <- paste0("complst", 1:15)
-
+    health_vars <- c(paste0("complst", 1:15), "ill12m")
+    
     other_vars <- Hmisc::Cs(
       qrtint, #addnum,
       psu_scr, cluster214, #cluster194, ### no cluster194
@@ -71,7 +71,7 @@ read_2021 <- function(
 
       )
 
-    names <- c(other_vars, alc_vars, smk_vars)
+    names <- c(other_vars, alc_vars, smk_vars, health_vars)
 
     names <- tolower(names)
 
@@ -87,6 +87,16 @@ read_2021 <- function(
                        c("cluster214", "psu_scr", "qrtint", "marstatd", "origin2", "activb2", "stwork","seriala", "qimd19", "startsmk19"),
                        c("cluster", "psu", "quarter", "marstat", "ethnicity_raw", "activb", "paidwk","hse_id", "qimd", "startsmk"))
 
+  ### Health condition vars
+  
+  data.table::setnames(data,
+                       c("complst1", "complst2", "complst3", "complst4", "complst5",
+                         "complst6", "complst7", "complst8", "complst9", "complst10",
+                         "complst11", "complst12", "complst13", "complst14", "complst15"),
+                       c("compm1", "compm2", "compm3", "compm4", "compm5",
+                         "compm6", "compm7", "compm8", "compm9", "compm10",
+                         "compm11", "compm12", "compm13", "compm14", "compm15") )
+  
   data[ , psu := paste0("2021_", psu)]
   data[ , cluster := paste0("2021_", cluster)]
 

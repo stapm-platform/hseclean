@@ -37,7 +37,7 @@ read_2018 <- function(
     
     alc_vars <- colnames(data[ , c(55:58, 70:73, 805:925, 1097:1141)])
     smk_vars <- colnames(data[ , c(24, 25, 49, 64, 75, 76, 655:804, 1057:1096)])
-    health_vars <- paste0("complst", 1:15)
+    health_vars <- c(paste0("complst", 1:15), "ill12m")
     eq5d_vars <- Hmisc::Cs(Mobil17, SelfCa17, UsualA17, Pain17, Anxiet17,
                            Mobil17g3, SelfCa17g3, UsualA17g3, Pain17g3, Anxiet17g3)
     

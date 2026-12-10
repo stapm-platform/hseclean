@@ -47,6 +47,7 @@ read_2019 <- function(
     
     # health variables do not appear to be present in the 2019 survey
     #health_vars <- paste0("complst", 1:15)
+    health_vars <- c("ill12m")
     
     other_vars <- Hmisc::Cs(
       qrtint, #addnum,
