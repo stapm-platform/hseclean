@@ -49,7 +49,10 @@ read_2024 <- function(
                      ## WEMWBS
                      "wemwbs_24", "optimf_24","useful_24","relax_24","intpeop_24","energy_24",
                      "dealprb_24", "thkclr_24", "goodme_24", "clsepeop_24","confidet_24","makemind_24",
-                     "loved_24", "intthgs_24", "cheer_24")
+                     "loved_24", "intthgs_24", "cheer_24",
+                     ## Life satisfaction
+                     "scsatis_24"
+                     )
     
     eq5d_vars <- Hmisc::Cs(Mobil24, SelfCa24, UsualA24, Pain24, Anxiet24,
                            Mobil24g3, SelfCa24g3, UsualA24g3, Pain24g3, Anxiet24g3)

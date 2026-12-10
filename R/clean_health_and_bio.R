@@ -1,8 +1,7 @@
-
-
-#' Health and biometric variables
+#' Health, Well-being, and biometric variables
 #'
-#' Cleans data on presence/absence of certain categories of health condition, and on height and weight.
+#' Cleans data on presence/absence of certain categories of health condition, and on height and weight, and self-reported measures
+#' of health and well-being.
 #'
 #' HEATH CONDITIONS
 #'
@@ -61,6 +60,15 @@ clean_health_and_bio <- function(
 
   country <- unique(data[ , country][1])
   year <- unique(data[ , year][1])
+  
+  ################################################################
+  # Life Satisfaction
+  
+  if("scsatis" %in% colnames(data)){
+    
+    data.table::setnames(data, "scsatis", "life_sat")
+  }
+  
   
   ################################################################
   # (Short) Warwick-Edinburgh Mental Well-Being Scale - (S)WEMWBS
