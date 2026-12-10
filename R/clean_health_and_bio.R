@@ -63,7 +63,18 @@ clean_health_and_bio <- function(
   year <- unique(data[ , year][1])
   
   ################################################################
-  # 
+  # (Short) Warwick-Edinburgh Mental Well-Being Scale - (S)WEMWBS
+  
+  if("wemwbs" %in% colnames(data)){
+    
+  ## Derive the SWEMWBS score (7 of the 14 WEMWBS items)  
+    
+  data[, swemwbs := optimf + useful + relax + dealprb + thkclr + close + mndown]
+    
+  }
+  
+  ################################################################
+  # Long-standing illness expected to last 12 months or more 
   
   if("ill12m" %in% colnames(data)){
     
