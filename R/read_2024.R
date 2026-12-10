@@ -30,8 +30,6 @@ read_2024 <- function(
     na.strings = c("NA", "", "-1", "-2", "-6", "-7", "-8", "-9", "-90", "-90.0", "-99", "N/A")
   )
   
-  #message("HSE 2022 debug: Raw data loaded, ", nrow(data), " rows, ", ncol(data), " columns")
-
   data.table::setnames(data, names(data), tolower(names(data)))
   
   #message("HSE 2022 debug: Column names converted to lowercase")
@@ -46,7 +44,13 @@ read_2024 <- function(
     smk_vars <- colnames(data[, c(971:1185, 1609, 1627)]) # updated for 2022
     
     # health variables do not appear to be present in the 2022 survey
-    health_vars <- c(paste0("complst", 1:15), "ill12m")
+    health_vars <- c(paste0("complst", 1:15), 
+                     "ill12m", 
+                     ## WEMWBS
+                     "wemwbs_24", "optimf_24","useful_24","relax_24","intpeop_24","energy_24",
+                     "dealprb_24", "thkclr_24", "goodme_24", "close_24","confid_24","mndown_24",
+                     "loved_24", "intnew_24", "cheer_24")
+    
     eq5d_vars <- Hmisc::Cs(Mobil24, SelfCa24, UsualA24, Pain24, Anxiet24,
                            Mobil24g3, SelfCa24g3, UsualA24g3, Pain24g3, Anxiet24g3)
 

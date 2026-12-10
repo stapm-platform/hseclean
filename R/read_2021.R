@@ -46,7 +46,10 @@ read_2021 <- function(
     smk_vars <- colnames(data[ , c(119, 124, 1158:1353)]) # needs review from here
 
     # health variables do not appear to be present in the 2019 survey
-    health_vars <- c(paste0("complst", 1:15), "ill12m")
+    health_vars <- c(paste0("complst", 1:15), 
+                     "ill12m", 
+                     ## WEMWBS (only SWEMWBS in 2021)
+                     "swemwbs", "optimf","useful","relax","dealprb","thkclr","clsepeop","makemind")
     
     other_vars <- Hmisc::Cs(
       qrtint, #addnum,
@@ -96,6 +99,12 @@ read_2021 <- function(
                        c("compm1", "compm2", "compm3", "compm4", "compm5",
                          "compm6", "compm7", "compm8", "compm9", "compm10",
                          "compm11", "compm12", "compm13", "compm14", "compm15") )
+  
+  ### SWEMWBS
+  
+  data.table::setnames(data,
+                       c("clsepeop","makemind"),
+                       c("close","mndown"))
   
   data[ , psu := paste0("2021_", psu)]
   data[ , cluster := paste0("2021_", cluster)]

@@ -96,7 +96,12 @@ read_2015 <- function(
 
     alc_vars <- colnames(data[ , 1542:1708])
     smk_vars <- colnames(data[ , 1302:1540])
-    health_vars <- c(paste0("complst", 1:15), "ill12m")
+    health_vars <- c(paste0("complst", 1:15),
+                     "ill12m", 
+                     ## WEMWBS
+                     "wemwbs", "optimf","useful","relax","intpeop","energy",
+                     "dealprb", "thkclr", "goodme", "close","confid","mndown",
+                     "loved", "intnew", "cheer")
     
     other_vars <- Hmisc::Cs(
       qrtint, addnum,
