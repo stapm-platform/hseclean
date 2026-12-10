@@ -48,8 +48,8 @@ read_2024 <- function(
                      "ill12m", 
                      ## WEMWBS
                      "wemwbs_24", "optimf_24","useful_24","relax_24","intpeop_24","energy_24",
-                     "dealprb_24", "thkclr_24", "goodme_24", "close_24","confid_24","mndown_24",
-                     "loved_24", "intnew_24", "cheer_24")
+                     "dealprb_24", "thkclr_24", "goodme_24", "clsepeop_24","confidet_24","makemind_24",
+                     "loved_24", "intthgs_24", "cheer_24")
     
     eq5d_vars <- Hmisc::Cs(Mobil24, SelfCa24, UsualA24, Pain24, Anxiet24,
                            Mobil24g3, SelfCa24g3, UsualA24g3, Pain24g3, Anxiet24g3)
@@ -172,17 +172,18 @@ read_2024 <- function(
                          "compm6", "compm7", "compm8", "compm9", "compm10",
                          "compm11", "compm12", "compm13", "compm14", "compm15") )
   
+  ### WEMWBS
+  
+  data.table::setnames(data,
+                       c("clsepeop","confidet","makemind","intthgs"),
+                       c("close","confid","mndown","intnew"))
+  
 
   data[, psu := paste0("2024_", psu)]
   data[, cluster := paste0("2024_", cluster)]
 
   data[, year := 2024]
   data[, country := "England"]
-
-  # Debug: Check if key variables exist after all processing
-  key_vars <- c("nbeer", "sbeer", "ncider", "scider")
-  found_vars <- intersect(key_vars, names(data))
-  #message("HSE 2022 read_2022() result: Found ", length(found_vars), " of 4 key variables: ", paste(found_vars, collapse = ", "))
 
   return(data)
 }
