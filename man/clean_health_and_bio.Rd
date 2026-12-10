@@ -2,7 +2,7 @@
 % Please edit documentation in R/clean_health_and_bio.R
 \name{clean_health_and_bio}
 \alias{clean_health_and_bio}
-\title{Health and biometric variables}
+\title{Health, Well-being, and biometric variables}
 \usage{
 clean_health_and_bio(data)
 }
@@ -19,7 +19,8 @@ hse_disgest, hse_urinary, hse_skin, hse_muscskel, hse_infect, hse_blood, hse_oth
 }
 }
 \description{
-Cleans data on presence/absence of certain categories of health condition, and on height and weight.
+Cleans data on presence/absence of certain categories of health condition, and on height and weight, and self-reported measures
+of health and well-being.
 }
 \details{
 HEATH CONDITIONS
