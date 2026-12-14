@@ -83,8 +83,8 @@ read_2014 <- function(
                      "ill12m", 
                      ## WEMWBS
                      "wemwbs", "optimf","useful","relax","intpeop","energy",
-                     "dealprb", "thkclr", "goodme", "close","confid","mndown",
-                     "loved", "intnew", "cheer")
+                     "dealprb", "thkclr", "goodme", "clsepeop","confidet","makemind",
+                     "loved", "intthgs", "cheer")
     eq5d_vars <- colnames(data[, 939:943])
     
     other_vars <- Hmisc::Cs(
@@ -117,6 +117,13 @@ read_2014 <- function(
   data.table::setnames(data,
                        c("longend2", "marstatd", "age90", "origin3", "pserial", "hrollwk", "hrollwe", paste0("complst", 1:15)),
                        c("longend", "marstat", "age", "ethnicity_raw", "hse_id", "rollwk", "rollwe", paste0("compm", 1:15)))
+  
+  
+  ### WEMWBS
+  
+  data.table::setnames(data,
+                       c("clsepeop","confidet","makemind","intthgs"),
+                       c("close","confid","mndown","intnew"))
   
   data[ , psu := paste0("2014_", psu)]
   data[ , cluster := paste0("2014_", cluster)]

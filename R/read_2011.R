@@ -87,7 +87,11 @@ read_2011 <- function(
     
     alc_vars <- colnames(data[ , 680:1796])
     smk_vars <- colnames(data[ , 2217:2361])
-    health_vars <- paste0("compm", 1:15)
+    health_vars <- c(paste0("compm", 1:15), 
+                     ## WEMWBS
+                     "wemwbs", "optimf","useful","relax","intpeop","energy",
+                     "dealprb", "thkclr", "goodme", "clsepeop","confidet","makemind",
+                     "loved", "intthgs", "cheer")
     eq5d_vars <- colnames(data[, 1897:1901])
     
     other_vars <- Hmisc::Cs(
@@ -120,6 +124,12 @@ read_2011 <- function(
   }
   
   data.table::setnames(data, c("marstatc", "origin", "pserial", "smkdad", "smkmum"), c("marstat", "ethnicity_raw", "hse_id", "fathsm", "mothsm"))
+  
+  ### WEMWBS
+  
+  data.table::setnames(data,
+                       c("clsepeop","confidet","makemind","intthgs"),
+                       c("close","confid","mndown","intnew"))
   
   data[ , psu := paste0("2011_", psu)]
   data[ , cluster := paste0("2011_", cluster)]

@@ -88,8 +88,8 @@ read_2016 <- function(
                      "ill12m", 
                      ## WEMWBS
                      "wemwbs", "optimf","useful","relax","intpeop","energy",
-                     "dealprb", "thkclr", "goodme", "close","confid","mndown",
-                     "loved", "intnew", "cheer")
+                     "dealprb", "thkclr", "goodme", "clsepeop","confidet","makemind",
+                     "loved", "intthgs", "cheer")
     
     other_vars <- Hmisc::Cs(
       qrtint, addnum,
@@ -120,7 +120,13 @@ read_2016 <- function(
   data.table::setnames(data,
                        c("qrtint", "marstatd", "origin2", "activb2", "stwork","seriala", paste0("complst", 1:15)),
                        c("quarter", "marstat", "ethnicity_raw", "activb", "paidwk","hse_id", paste0("compm", 1:15)))
-
+  
+  ### WEMWBS
+  
+  data.table::setnames(data,
+                       c("clsepeop","confidet","makemind","intthgs"),
+                       c("close","confid","mndown","intnew"))
+  
   data[ , psu := paste0("2016_", psu)]
   data[ , cluster := paste0("2016_", cluster)]
 
